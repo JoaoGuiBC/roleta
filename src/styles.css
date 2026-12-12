@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+    themes:
+        wireframe --default,
+        black;
+}
+
+@theme {
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'Geist Mono', monospace;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-base-content);
+}
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        transition-property:
+            color, background-color, border-color, outline-color, text-decoration-color, fill,
+            stroke;
+        transition-duration: 150ms;
+        transition-timing-function: ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0ms;
+        }
+    }
+}
